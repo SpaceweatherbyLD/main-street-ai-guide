@@ -3,385 +3,1029 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Main Street AI Guide — Plain-English AI for Main Street Business Owners</title>
-<meta name="description" content="A calm, plain-English guide to which AI tool to use for everyday small business jobs, with honest notes on what is free and what costs money.">
-<meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4D3A'/%3E%3Cpath d='M14 40V26l18-10 18 10v14' fill='none' stroke='%23F3C77A' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='27' y='32' width='10' height='14' fill='%23F3C77A'/%3E%3C/svg%3E">
+<title>Main Street AI Guide — Plain-English AI for Small Business Owners</title>
+<meta name="description" content="A calm, plain-English guide to which AI tool to use for everyday small business jobs, with honest free-vs-paid notes, copy-ready prompts, privacy rules, and The AI Wealth Playbook by LD Ricks.">
+<link rel="canonical" href="https://askmainstreetai.com/">
+<meta name="theme-color" content="#FAF7F1">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Main Street AI Guide">
+<meta property="og:title" content="Main Street AI Guide — Plain-English AI for Small Business Owners">
+<meta property="og:description" content="Find the right AI tool for your shop in 15 seconds. Honest free-vs-paid notes, copy-ready prompts you can personalize, 5-minute privacy rules, and The AI Wealth Playbook.">
+<meta property="og:url" content="https://askmainstreetai.com/">
+<meta property="og:image" content="https://askmainstreetai.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Main Street AI Guide — Plain-English AI tools, starter prompts, and privacy rules for Main Street business owners">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Main Street AI Guide — Plain-English AI for Small Business Owners">
+<meta name="twitter:description" content="Which AI tool do I use for this? A calm, plain-English guide for Main Street business owners with honest free-vs-paid notes and copy-ready prompts.">
+<meta name="twitter:image" content="https://askmainstreetai.com/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C4B38'/%3E%3Cpath d='M14 42V26l18-10 18 10v16' fill='none' stroke='%23F3C77A' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='27' y='32' width='10' height='14' rx='2' fill='%23F3C77A'/%3E%3C/svg%3E">
+
 <style>
   :root {
-    --bg: #FAF8F4;
+    --bg: #FAF7F1;
+    --bg-warm: #F3EDE2;
     --card: #FFFFFF;
-    --ink: #1A2433;
-    --muted: #3E4A5C;
-    --line: #E4DCCF;
-    --line-strong: #CFC4B2;
-    --amber: #8A4B08;
-    --amber-bg: #FBEFD9;
-    --amber-line: #E8C98A;
-    --green: #1F4D3A;
-    --green-bg: #E6F0EA;
-    --green-line: #B7D2C3;
+    --ink: #182230;
+    --muted: #425063;
+    --line: #E2D9C9;
+    --line-strong: #C9BDAA;
+    --green: #1C4B38;
+    --green-hover: #143729;
+    --green-bg: #E7F1EC;
+    --green-line: #B5D2C3;
+    --amber: #8C4A0A;
+    --amber-bg: #FDF0DA;
+    --amber-line: #E6C386;
+    --danger: #8A2424;
+    --danger-bg: #FDF0EE;
+    --danger-line: #E6B5AE;
     --focus: #0B57D0;
+    --shadow-sm: 0 2px 8px rgba(24, 34, 48, 0.05);
+    --shadow-md: 0 8px 24px rgba(24, 34, 48, 0.08);
+    --radius: 16px;
     --scale: 1;
     --body: calc(18px * var(--scale));
   }
-  html.large { --scale: 1.22; }
+  html.large { --scale: 1.2; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
     font-size: var(--body);
-    line-height: 1.65;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  h1, h2, h3, .sans, button, input, .pill, .nav a, .btn, label, .badge, .eyebrow, .meta, footer {
+
+  h1, h2, h3, h4, .sans, button, input, .pill, .nav-links a, .btn, label, .badge, .eyebrow, .meta, footer, .step-tag, .chip {
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   }
+
   a { color: var(--green); text-underline-offset: 3px; }
   a:hover { color: var(--amber); }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
   .skip {
-    position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff;
-    padding: 10px 16px; z-index: 20; border-radius: 8px;
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--ink); color: #fff;
+    padding: 12px 18px; z-index: 50; border-radius: 8px; font-weight: 700;
   }
   .skip:focus { left: 12px; }
-  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+  .wrap { width: min(1140px, calc(100% - 36px)); margin: 0 auto; }
+
+  /* Header */
   header.site {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250, 248, 244, 0.96);
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 247, 241, 0.96);
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
   }
   .bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 14px 0; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 0; flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand svg { width: 40px; height: 40px; flex: none; }
-  .brand strong { display: block; font-size: calc(1.15rem * var(--scale)); letter-spacing: -0.01em; line-height: 1.2; }
-  .brand span { display: block; color: var(--muted); font-size: calc(0.86rem * var(--scale)); font-weight: 500; }
-  nav.jump { display: flex; gap: 6px 4px; flex-wrap: wrap; align-items: center; }
-  nav.jump a {
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand svg { width: 42px; height: 42px; flex: none; }
+  .brand strong {
+    display: block; font-size: calc(1.12rem * var(--scale));
+    letter-spacing: -0.01em; line-height: 1.18;
+  }
+  .brand span {
+    display: block; color: var(--muted);
+    font-size: calc(0.84rem * var(--scale)); font-weight: 500;
+  }
+
+  nav.nav-links {
+    display: flex; gap: 2px; flex-wrap: wrap; align-items: center;
+  }
+  nav.nav-links a {
     color: var(--ink); text-decoration: none; font-weight: 600;
-    font-size: calc(0.98rem * var(--scale));
-    padding: 8px 12px; border-radius: 999px;
+    font-size: calc(0.9rem * var(--scale));
+    padding: 7px 10px; border-radius: 999px; white-space: nowrap;
+    transition: background 0.15s ease;
   }
-  nav.jump a:hover { background: #F1EBE1; }
+  nav.nav-links a:hover { background: var(--bg-warm); color: var(--green); }
+
+  .header-tools {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
   .text-toggle {
-    display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff;
+    display: inline-flex; border: 2px solid var(--ink);
+    border-radius: 999px; overflow: hidden; background: #fff;
   }
   .text-toggle button {
     border: 0; background: transparent; color: var(--ink); cursor: pointer;
-    font-weight: 700; font-size: calc(0.95rem * var(--scale));
-    padding: 8px 14px; min-height: 44px;
+    font-weight: 700; font-size: calc(0.88rem * var(--scale));
+    padding: 6px 11px; min-height: 40px; min-width: 42px;
   }
   .text-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .hero { padding: 56px 0 28px; }
-  .eyebrow {
-    display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px;
-    background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line);
-    font-weight: 700; font-size: calc(0.92rem * var(--scale)); letter-spacing: 0.01em;
+
+  .print-head-btn {
+    border: 2px solid var(--line-strong); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; min-height: 42px;
+    font-weight: 700; font-size: calc(0.86rem * var(--scale)); white-space: nowrap;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  h1 {
-    font-family: Georgia, "Iowan Old Style", Palatino, serif;
-    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
-    line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 18px; max-width: 18ch; font-weight: 700;
-  }
-  html.large h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
-  .lede { font-size: calc(1.15rem * var(--scale)); max-width: 62ch; margin: 0 0 22px; color: var(--ink); }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 26px; }
+  .print-head-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+
+  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 48px; padding: 12px 20px; border-radius: 12px;
-    font-weight: 700; font-size: calc(1.02rem * var(--scale)); text-decoration: none;
-    border: 2px solid transparent; cursor: pointer;
+    min-height: 48px; padding: 12px 22px; border-radius: 12px;
+    font-weight: 700; font-size: calc(1rem * var(--scale));
+    text-decoration: none; cursor: pointer; border: 2px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    background: var(--green); color: #fff;
   }
-  .btn-primary { background: var(--green); color: #fff; }
-  .btn-primary:hover { background: #173B2C; color: #fff; }
-  .btn-secondary { background: #fff; color: var(--ink); border-color: var(--ink); }
-  .btn-secondary:hover { background: #F3EEE6; color: var(--ink); }
-  .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 10px; }
-  .promise {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px;
+  .btn:hover { background: var(--green-hover); color: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .btn-secondary {
+    background: #fff; color: var(--ink); border-color: var(--line-strong);
   }
-  .promise strong { display: block; font-size: calc(1.05rem * var(--scale)); margin-bottom: 4px; }
-  .promise p { margin: 0; color: var(--muted); }
-  section { padding: 42px 0; scroll-margin-top: 96px; }
-  @media (max-width: 860px) { section { scroll-margin-top: 290px; } }
-  .section-head { max-width: 68ch; margin-bottom: 22px; }
-  h2 {
-    font-family: Georgia, "Iowan Old Style", Palatino, serif;
-    font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.015em;
+  .btn-secondary:hover { background: var(--bg-warm); border-color: var(--ink); color: var(--ink); }
+  .btn-amber {
+    background: var(--amber); color: #fff;
   }
-  .section-head p { margin: 0; color: var(--muted); font-size: calc(1.05rem * var(--scale)); }
-  .panel {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
-    box-shadow: 0 1px 0 rgba(26, 36, 51, 0.03);
+  .btn-amber:hover { background: #6E3906; color: #fff; }
+  .btn-sm {
+    min-height: 44px; padding: 9px 16px; font-size: calc(0.94rem * var(--scale));
   }
-  .controls { display: grid; gap: 16px; margin-bottom: 18px; }
-  .search-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
-  .field { flex: 1 1 280px; }
-  label.lbl { display: block; font-weight: 700; margin-bottom: 6px; font-size: calc(0.98rem * var(--scale)); }
-  input[type="search"] {
-    width: 100%; min-height: 52px; border: 2px solid var(--line-strong); border-radius: 12px;
-    padding: 10px 14px; font-size: calc(1.05rem * var(--scale)); color: var(--ink); background: #fff;
+  .btn.done { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* Hero */
+  .hero {
+    padding: 52px 0 36px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #FAF7F1 0%, #F5EFE4 100%);
   }
-  input[type="search"]::placeholder { color: #5C6878; }
-  .free-toggle {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 52px;
-    border: 2px solid var(--line-strong); background: #fff; border-radius: 12px;
-    padding: 8px 14px; cursor: pointer; font-weight: 700; color: var(--ink);
-    font-size: calc(1rem * var(--scale));
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 32px;
+    align-items: center;
   }
-  .free-toggle input { width: 22px; height: 22px; accent-color: var(--green); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 16px; padding: 7px 14px; border-radius: 999px;
+    background: var(--amber-bg); color: var(--amber);
+    border: 1px solid var(--amber-line);
+    font-weight: 700; font-size: calc(0.9rem * var(--scale));
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2rem, 4.2vw, 3.05rem);
+    line-height: 1.14; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .hero-lead {
+    margin: 0 0 24px; max-width: 60ch;
+    color: var(--muted); font-size: calc(1.12rem * var(--scale));
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px;
+  }
+  .trust-row {
+    display: flex; flex-wrap: wrap; gap: 10px 20px;
+    margin: 0; padding: 0; list-style: none;
+    color: var(--muted); font-size: calc(0.93rem * var(--scale));
+  }
+  .trust-row li {
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 600;
+  }
+  .trust-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none;
+  }
+
+  .hero-card {
+    background: var(--card); border: 1px solid var(--line-strong);
+    border-radius: 20px; padding: 24px; box-shadow: var(--shadow-md);
+  }
+  .hero-card h2 {
+    margin: 0 0 10px; font-size: calc(1.18rem * var(--scale));
+    color: var(--ink);
+  }
+  .hero-card p { margin: 0 0 14px; color: var(--muted); font-size: calc(0.97rem * var(--scale)); }
+  .hero-checklist {
+    margin: 0 0 18px; padding: 0; list-style: none;
+    display: grid; gap: 10px;
+  }
+  .hero-checklist li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: calc(0.96rem * var(--scale)); line-height: 1.45;
+  }
+  .hero-checklist .num {
+    flex: none; width: 28px; height: 28px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800; font-size: 0.88rem;
+  }
+  .hero-book-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 12px;
+    background: var(--amber-bg); border: 1px solid var(--amber-line);
+    text-decoration: none; color: var(--ink);
+  }
+  .hero-book-strip:hover { background: #F9E5C2; color: var(--ink); }
+  .hero-book-strip strong { display: block; font-size: calc(0.95rem * var(--scale)); color: var(--amber); }
+  .hero-book-strip span { display: block; font-size: calc(0.88rem * var(--scale)); color: var(--ink); }
+
+  /* Sections */
+  section { padding: 52px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  section.alt { background: #F6F1E7; }
+  .section-head { max-width: 72ch; margin-bottom: 26px; }
+  .section-head h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.2; letter-spacing: -0.015em;
+  }
+  .section-head p { margin: 0; color: var(--muted); }
+
+  /* 15-Second Guided Helper */
+  .helper-box {
+    background: var(--card); border: 2px solid var(--green-line);
+    border-radius: 20px; padding: 28px; box-shadow: var(--shadow-md);
+  }
+  .step-tag {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green);
+    font-weight: 800; font-size: calc(0.84rem * var(--scale));
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .helper-step h3 {
+    margin: 0 0 14px; font-size: calc(1.2rem * var(--scale));
+  }
+  .goal-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .goal-btn {
+    text-align: left; background: var(--bg); color: var(--ink);
+    border: 2px solid var(--line-strong); border-radius: 14px;
+    padding: 14px 16px; min-height: 68px; cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .goal-btn:hover { border-color: var(--green); background: #fff; }
+  .goal-btn[aria-pressed="true"] {
+    border-color: var(--green); background: var(--green-bg);
+    box-shadow: 0 0 0 2px rgba(28, 75, 56, 0.15);
+  }
+  .goal-btn strong {
+    display: block; font-size: calc(1rem * var(--scale)); color: var(--ink); margin-bottom: 3px;
+  }
+  .goal-btn span {
+    display: block; font-size: calc(0.88rem * var(--scale)); color: var(--muted); font-weight: 500;
+  }
+
+  .budget-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 22px;
+  }
+  .budget-row strong { font-size: calc(0.98rem * var(--scale)); }
+  .seg {
+    display: inline-flex; flex-wrap: wrap; gap: 8px;
+  }
+  .seg button {
+    border: 2px solid var(--line-strong); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 8px 16px; min-height: 44px;
+    font-weight: 700; font-size: calc(0.93rem * var(--scale)); cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+
+  .helper-result {
+    background: var(--bg); border: 1px solid var(--line-strong);
+    border-radius: 16px; padding: 22px;
+  }
+  .helper-result-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .helper-result-head h4 {
+    margin: 0; font-size: calc(1.18rem * var(--scale)); color: var(--ink);
+  }
+  .rec-tools {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px; margin-bottom: 16px;
+  }
+  .rec-tool {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px;
+  }
+  .rec-tool.primary { border-left: 5px solid var(--green); }
+  .rec-tool.backup { border-left: 5px solid var(--amber); }
+  .rec-k {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(0.8rem * var(--scale)); font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .rec-tool a {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(1.12rem * var(--scale)); font-weight: 800;
+    display: inline-block; margin-bottom: 6px;
+  }
+  .rec-tool p { margin: 0; font-size: calc(0.95rem * var(--scale)); color: var(--muted); }
+  .rec-meta {
+    display: grid; gap: 10px; margin-bottom: 16px;
+    font-size: calc(0.94rem * var(--scale));
+  }
+  .rec-cost, .rec-privacy {
+    padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+  }
+  .rec-privacy {
+    background: var(--amber-bg); border-color: var(--amber-line);
+  }
+  .rec-prompt-box {
+    background: #fff; border: 1px solid var(--line-strong); border-radius: 14px;
+    padding: 16px;
+  }
+  .rec-prompt-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .rec-prompt-top strong { font-size: calc(0.98rem * var(--scale)); }
+  .rec-prompt-box pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: Georgia, Palatino, serif; font-size: calc(0.96rem * var(--scale));
+    line-height: 1.55; color: var(--ink);
+  }
+
+  /* Curated Job Finder */
+  .controls {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    display: grid; gap: 14px;
+  }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .pill {
     border: 2px solid var(--line-strong); background: #fff; color: var(--ink);
-    border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer;
-    font-weight: 700; font-size: calc(0.98rem * var(--scale));
+    border-radius: 999px; padding: 9px 16px; min-height: 44px;
+    font-weight: 700; font-size: calc(0.94rem * var(--scale)); cursor: pointer;
   }
+  .pill:hover { border-color: var(--green); }
   .pill[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-  .count { margin: 0 0 14px; color: var(--muted); font-weight: 600; font-family: "Segoe UI", system-ui, sans-serif; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .job {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px;
+
+  .search-row {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  }
+  .search-wrap { flex: 1 1 280px; }
+  .search-wrap input {
+    width: 100%; min-height: 48px; padding: 10px 16px;
+    border: 2px solid var(--line-strong); border-radius: 12px;
+    font-size: calc(1rem * var(--scale)); color: var(--ink); background: #fff;
+  }
+  .search-wrap input:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(28, 75, 56, 0.16); }
+
+  .check-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 0 14px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--line);
+    font-weight: 600; font-size: calc(0.95rem * var(--scale)); cursor: pointer;
+  }
+  .check-label input { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
+
+  .count {
+    margin: 0 0 16px; color: var(--muted); font-weight: 600;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(0.95rem * var(--scale));
+  }
+
+  .cards {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px;
+    box-shadow: var(--shadow-sm);
     display: flex; flex-direction: column; gap: 12px;
   }
-  .job h3 { margin: 0; font-size: calc(1.28rem * var(--scale)); line-height: 1.3; font-family: Georgia, Palatino, serif; }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
   .badge {
-    display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: calc(0.86rem * var(--scale));
-    font-weight: 700; border: 1px solid var(--line);
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: calc(0.82rem * var(--scale)); font-weight: 700;
+    background: var(--bg-warm); color: var(--ink);
   }
-  .badge-cat { background: #F4F0E8; color: var(--ink); }
-  .badge-free { background: var(--green-bg); color: var(--green); border-color: var(--green-line); }
-  .badge-paid { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-line); }
-  .pick { border-top: 1px solid var(--line); padding-top: 10px; }
-  .pick .k { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800; font-size: calc(0.82rem * var(--scale)); letter-spacing: 0.04em; text-transform: uppercase; color: var(--green); }
-  .pick.backup .k { color: var(--amber); }
-  .pick a { font-weight: 700; font-size: calc(1.08rem * var(--scale)); }
-  .pick p { margin: 4px 0 0; }
+  .badge-free { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+  .card h3 { margin: 0; font-size: calc(1.2rem * var(--scale)); line-height: 1.28; }
+
+  .pick {
+    background: var(--bg); border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .pick.backup { border-left-color: var(--amber); }
+  .pick .k {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(0.78rem * var(--scale)); font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+  }
+  .pick a {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 800; font-size: calc(1.06rem * var(--scale));
+    display: inline-block; margin: 2px 0 4px;
+  }
+  .pick p { margin: 0; font-size: calc(0.95rem * var(--scale)); color: var(--muted); }
+
   .note {
-    background: #FBF8F2; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    background: #FCFAF5; border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 14px;
+    font-size: calc(0.93rem * var(--scale));
   }
-  .note strong { display: block; font-family: "Segoe UI", system-ui, sans-serif; margin-bottom: 2px; }
-  .note p { margin: 0; }
-  .privacy-tip { margin: 0; color: var(--ink); }
-  .privacy-tip strong { font-family: "Segoe UI", system-ui, sans-serif; }
+  .note strong { display: block; font-family: "Segoe UI", system-ui, sans-serif; margin-bottom: 3px; color: var(--ink); }
+  .note p { margin: 0; color: var(--muted); }
+
+  .privacy-tip {
+    margin: auto 0 0; padding: 10px 13px; border-radius: 10px;
+    background: var(--amber-bg); border: 1px solid var(--amber-line);
+    font-size: calc(0.92rem * var(--scale)); color: var(--ink);
+  }
+  .privacy-tip strong { font-family: "Segoe UI", system-ui, sans-serif; color: var(--amber); }
+
   .empty {
-    display: none; background: #fff; border: 1px dashed var(--line-strong); border-radius: 16px;
-    padding: 28px; text-align: center;
+    display: none; background: var(--card); border: 1px dashed var(--line-strong);
+    border-radius: var(--radius); padding: 28px; text-align: center;
   }
   .empty.show { display: block; }
-  .prompts { display: grid; gap: 16px; }
+
+  /* Live Prompt Personalizer */
+  .how-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .how-step {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px;
+  }
+  .how-step strong {
+    display: block; font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--green); font-size: calc(0.98rem * var(--scale)); margin-bottom: 4px;
+  }
+  .how-step p { margin: 0; font-size: calc(0.93rem * var(--scale)); color: var(--muted); }
+
+  .personalizer {
+    background: var(--card); border: 2px solid var(--green-line);
+    border-radius: 18px; padding: 22px; margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .personalizer h3 { margin: 0 0 6px; font-size: calc(1.14rem * var(--scale)); }
+  .personalizer > p { margin: 0 0 16px; color: var(--muted); font-size: calc(0.96rem * var(--scale)); }
+  .pers-inputs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px; margin-bottom: 14px;
+  }
+  .field label {
+    display: block; font-weight: 700; font-size: calc(0.92rem * var(--scale));
+    margin-bottom: 6px; color: var(--ink);
+  }
+  .field input {
+    width: 100%; min-height: 48px; padding: 10px 14px;
+    border: 2px solid var(--line-strong); border-radius: 12px;
+    font-size: calc(1rem * var(--scale)); color: var(--ink); background: #fff;
+  }
+  .field input:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(28, 75, 56, 0.16); }
+
+  .chips {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .chips-label {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(0.88rem * var(--scale)); font-weight: 700; color: var(--muted);
+  }
+  .chip {
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+    border-radius: 999px; padding: 7px 13px; min-height: 40px;
+    font-size: calc(0.88rem * var(--scale)); font-weight: 600; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+
+  .prompts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
   .prompt {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 12px;
   }
-  .prompt-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap; }
-  .prompt h3 { margin: 0 0 8px; font-size: calc(1.25rem * var(--scale)); font-family: Georgia, Palatino, serif; }
+  .prompt-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .prompt-top h3 { margin: 0; font-size: calc(1.1rem * var(--scale)); flex: 1 1 200px; }
   .prompt pre {
-    white-space: pre-wrap; word-wrap: break-word; margin: 8px 0 0;
-    background: #FBF8F2; border: 1px solid var(--line); border-radius: 12px;
-    padding: 16px; font-family: Georgia, Palatino, serif; font-size: calc(1.02rem * var(--scale));
-    line-height: 1.6; color: var(--ink);
+    margin: 0; padding: 14px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--line);
+    white-space: pre-wrap; word-break: break-word;
+    font-family: Georgia, Palatino, serif;
+    font-size: calc(0.95rem * var(--scale)); line-height: 1.56; color: var(--ink);
+    flex: 1;
   }
-  .copy-btn { min-width: 148px; }
-  .copy-btn.done { background: var(--green); color: #fff; border-color: var(--green); }
-  .rules { display: grid; gap: 12px; counter-reset: rule; padding: 0; margin: 0; list-style: none; }
-  .rules li {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 18px 18px 72px; position: relative;
+
+  /* Featured Book Section */
+  .book-showcase {
+    background: var(--card); border: 2px solid var(--amber-line);
+    border-radius: 22px; padding: 32px; box-shadow: var(--shadow-md);
+    display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: 32px; align-items: start;
   }
-  .rules li::before {
-    counter-increment: rule; content: counter(rule);
+  .book-cover-wrap {
+    text-align: center;
+  }
+  .book-cover-frame {
+    display: inline-block; width: 100%; max-width: 260px;
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(24, 34, 48, 0.2), -6px 0 12px rgba(24, 34, 48, 0.08);
+    border: 1px solid var(--line-strong);
+    background: #182230;
+  }
+  .book-cover-frame img {
+    display: block; width: 100%; height: auto;
+  }
+  .book-formats {
+    margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .book-formats span {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: calc(0.84rem * var(--scale)); font-weight: 700;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--bg-warm); color: var(--ink); border: 1px solid var(--line-strong);
+  }
+
+  .book-info .eyebrow { margin-bottom: 12px; }
+  .book-info h2 {
+    margin: 0 0 8px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.2;
+  }
+  .book-subtitle {
+    margin: 0 0 10px; font-size: calc(1.06rem * var(--scale));
+    color: var(--muted); font-style: italic;
+  }
+  .book-author {
+    margin: 0 0 18px; font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 700; font-size: calc(0.98rem * var(--scale)); color: var(--green);
+  }
+  .book-quote {
+    margin: 0 0 18px; padding: 14px 18px;
+    border-left: 4px solid var(--amber); background: var(--amber-bg);
+    border-radius: 0 12px 12px 0; font-weight: 600; color: var(--ink);
+  }
+  .book-points {
+    margin: 0 0 22px; padding-left: 22px;
+    display: grid; gap: 8px; font-size: calc(0.97rem * var(--scale));
+  }
+  .book-cta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px;
+  }
+  .book-disclaimer {
+    margin: 0; font-size: calc(0.86rem * var(--scale)); color: var(--muted);
+  }
+
+  /* Privacy Rules */
+  .privacy-layout {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 24px; align-items: start;
+  }
+  ol.rules {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; gap: 14px; counter-reset: rule;
+  }
+  ol.rules li {
+    counter-increment: rule;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 20px 18px 66px;
+    position: relative; box-shadow: var(--shadow-sm);
+  }
+  ol.rules li::before {
+    content: counter(rule);
     position: absolute; left: 18px; top: 18px;
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--green); color: #fff; display: grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 999px;
+    background: var(--green); color: #fff;
     font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
   }
-  .rules h3 { margin: 0 0 4px; font-size: calc(1.15rem * var(--scale)); font-family: Georgia, Palatino, serif; }
-  .rules p { margin: 0; }
-  .never {
-    margin-top: 16px; background: #FFF8EE; border: 1px solid var(--amber-line); border-radius: 16px; padding: 18px 20px;
+  ol.rules h3 { margin: 0 0 5px; font-size: calc(1.08rem * var(--scale)); }
+  ol.rules p { margin: 0; color: var(--muted); font-size: calc(0.96rem * var(--scale)); }
+
+  .never-box {
+    background: var(--danger-bg); border: 2px solid var(--danger-line);
+    border-radius: 18px; padding: 24px;
   }
-  .never h3 { margin: 0 0 8px; font-family: Georgia, Palatino, serif; }
-  .never ul { margin: 0; padding-left: 1.2em; }
-  .never li { margin: 4px 0; }
+  .never-box h3 {
+    margin: 0 0 12px; color: var(--danger); font-size: calc(1.16rem * var(--scale));
+  }
+  .never-box ul {
+    margin: 0 0 20px; padding-left: 20px; display: grid; gap: 8px;
+    font-size: calc(0.97rem * var(--scale));
+  }
+  .print-card {
+    background: #fff; border: 1px solid var(--line-strong);
+    border-radius: 14px; padding: 16px;
+  }
+  .print-card strong {
+    display: block; font-family: "Segoe UI", system-ui, sans-serif;
+    margin-bottom: 6px; font-size: calc(0.98rem * var(--scale));
+  }
+  .print-card p { margin: 0 0 12px; font-size: calc(0.9rem * var(--scale)); color: var(--muted); }
+
+  /* Updates & Playbook */
   .updates {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: stretch;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
   .playbook, .mailcard {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 26px; box-shadow: var(--shadow-sm);
   }
-  .price {
-    display: inline-block; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line);
-    border-radius: 999px; padding: 4px 12px; font-weight: 800; font-family: "Segoe UI", system-ui, sans-serif;
-    margin-bottom: 10px;
+  .price-pill {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line);
+    font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800;
+    font-size: calc(0.86rem * var(--scale)); margin-bottom: 12px;
   }
-  .playbook ul { margin: 8px 0 0; padding-left: 1.2em; }
-  .playbook li { margin: 6px 0; }
-  .mailcard { background: var(--green); color: #fff; border-color: var(--green); }
-  .mailcard h3 { margin: 0 0 8px; font-family: Georgia, Palatino, serif; font-size: calc(1.4rem * var(--scale)); }
-  .mailcard p { margin: 0 0 16px; }
-  .mailcard .btn { background: #fff; color: var(--green); }
-  .mailcard .btn:hover { background: #F3EEE6; color: var(--green); }
-  .mailcard .small { margin: 14px 0 0; font-size: calc(0.95rem * var(--scale)); opacity: 0.95; }
+  .playbook h3, .mailcard h3 { margin: 0 0 10px; font-size: calc(1.24rem * var(--scale)); }
+  .playbook ul { padding-left: 20px; display: grid; gap: 8px; margin: 14px 0 0; }
+  .mailcard .small {
+    margin: 14px 0 0; font-size: calc(0.88rem * var(--scale)); color: var(--muted);
+  }
+
+  /* Footer */
   footer {
-    border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted);
-    font-size: calc(0.98rem * var(--scale));
+    border-top: 1px solid var(--line); background: var(--bg-warm);
+    padding: 36px 0 48px; color: var(--muted);
+    font-size: calc(0.92rem * var(--scale));
   }
-  footer p { margin: 0 0 8px; max-width: 78ch; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 860px) {
-    .promises, .cards, .updates { grid-template-columns: 1fr; }
-    .hero { padding-top: 36px; }
-    .wrap { width: min(1120px, calc(100% - 28px)); }
-    h1 { max-width: none; }
+  footer p { margin: 0 0 10px; max-width: 78ch; }
+  footer p:last-child { margin-bottom: 0; }
+
+  /* Print-only 1-page cheat sheet */
+  .print-sheet { display: none; }
+
+  @media print {
+    header.site, main, footer, .skip { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11pt; line-height: 1.4; }
+    .print-sheet {
+      display: block !important;
+      padding: 0; margin: 0;
+    }
+    .print-sheet h1 {
+      font-size: 18pt; margin: 0 0 4pt; color: #1C4B38;
+      border-bottom: 2px solid #1C4B38; padding-bottom: 4pt;
+    }
+    .print-sheet .print-sub { font-size: 10pt; color: #444; margin: 0 0 12pt; }
+    .print-sheet h2 {
+      font-size: 12.5pt; margin: 12pt 0 6pt; color: #182230;
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+    .print-box { border: 1px solid #bbb; border-radius: 6pt; padding: 8pt 10pt; }
+    .print-box.warn { border: 1.5px solid #8A2424; }
+    .print-sheet ul, .print-sheet ol { margin: 0; padding-left: 16pt; }
+    .print-sheet li { margin-bottom: 4pt; }
+    .print-table { width: 100%; border-collapse: collapse; margin-top: 6pt; font-size: 10pt; }
+    .print-table th, .print-table td { border: 1px solid #ccc; padding: 5pt 7pt; text-align: left; }
+    .print-table th { background: #f2f2f2; }
+    .print-foot { margin-top: 12pt; font-size: 9pt; color: #555; border-top: 1px solid #ccc; padding-top: 6pt; }
   }
-  @media (max-width: 520px) {
-    .bar { align-items: flex-start; }
-    nav.jump { width: 100%; }
-    .text-toggle { width: 100%; }
-    .text-toggle button { flex: 1; }
-    .rules li { padding-left: 18px; padding-top: 68px; }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-grid, .book-showcase, .privacy-layout { grid-template-columns: 1fr; }
+    .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .how-strip { grid-template-columns: 1fr; }
+    .book-cover-wrap { max-width: 220px; margin: 0 auto; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: min(1140px, calc(100% - 28px)); }
+    .cards, .prompts, .updates, .rec-tools, .pers-inputs { grid-template-columns: 1fr; }
+    .goal-grid { grid-template-columns: 1fr; }
+    .hero { padding: 34px 0 26px; }
+    .helper-box, .book-showcase { padding: 20px; }
+    .brand svg { width: 34px; height: 34px; }
+    .brand strong { font-size: 1rem; }
+    .brand span { font-size: 0.78rem; }
+    nav.nav-links { width: 100%; order: 3; border-top: 1px solid var(--line); padding-top: 6px; gap: 2px 4px; }
+    nav.nav-links a { padding: 6px 8px; font-size: 0.86rem; }
+    .print-head-btn span.hide-sm { display: none; }
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#finder">Skip to the tool finder</a>
+<a class="skip" href="#main">Skip to main content</a>
+
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1F4D3A"/><path d="M14 40V26l18-10 18 10v14" fill="none" stroke="#F3C77A" stroke-width="5" stroke-linejoin="round"/><rect x="27" y="32" width="10" height="14" fill="#F3C77A"/></svg>
-      <span><strong>Main Street AI Guide</strong><span>Plain English. Honest picks.</span></span>
+    <a class="brand" href="#top" aria-label="Main Street AI Guide home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1C4B38"/>
+        <path d="M14 42V26l18-10 18 10v16" fill="none" stroke="#F3C77A" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="27" y="32" width="10" height="14" rx="2" fill="#F3C77A"/>
+      </svg>
+      <div>
+        <strong>Main Street AI Guide</strong>
+        <span>AskMainStreetAI.com</span>
+      </div>
     </a>
-    <nav class="jump" aria-label="Page sections">
-      <a href="#finder">Find a Tool</a>
-      <a href="#prompts">Starter Prompts</a>
+
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#quick-finder">15-Sec Finder</a>
+      <a href="#jobs">All 12 Jobs</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#book">The Book</a>
       <a href="#privacy">Privacy Rules</a>
-      <a href="#updates">Get Updates</a>
+      <a href="#updates">Updates</a>
     </nav>
-    <div class="text-toggle" role="group" aria-label="Text size">
-      <button type="button" id="text-normal" aria-pressed="true">Normal</button>
-      <button type="button" id="text-large" aria-pressed="false">Large text</button>
+
+    <div class="header-tools">
+      <button type="button" class="print-head-btn" id="print-top" title="Print a 1-page desk cheat sheet">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span class="hide-sm">Print</span>
+      </button>
+      <div class="text-toggle" role="group" aria-label="Text size">
+        <button type="button" id="text-normal" aria-pressed="true" title="Standard text size">A</button>
+        <button type="button" id="text-large" aria-pressed="false" title="Larger text size">A+</button>
+      </div>
     </div>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <p class="eyebrow">For shop owners, trades, cafes, offices, and family businesses</p>
-    <h1>Plain-English AI for Main Street Business Owners</h1>
-    <p class="lede">Tell us the job you need done, and we point you to one trusted tool, plus one backup. Every pick comes with an honest note on what is free, what costs money, and a simple privacy tip. No tech jargon.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#finder">Find a tool for today’s job</a>
-      <a class="btn btn-secondary" href="#prompts">See starter prompts</a>
-    </div>
-    <div class="promises">
-      <div class="promise"><strong>One or two picks</strong><p>Not a list of hundreds. Just the tool worth trying first.</p></div>
-      <div class="promise"><strong>Free versus paid, said plainly</strong><p>We tell you where the free version stops and a paywall begins.</p></div>
-      <div class="promise"><strong>Safe enough to bookmark</strong><p>Clear rules for what never belongs in a free AI chat.</p></div>
-    </div>
-  </div>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Plain-English Handbook · Zero Tech Jargon</p>
+        <h1>Which AI tool do I actually use for my business?</h1>
+        <p class="hero-lead">A calm, honest guide for Main Street business owners. Pick the job on your desk today, see which tool fits best, learn what is truly free, and copy a ready-to-use prompt — in under a minute.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#quick-finder">Find My Tool in 15 Seconds</a>
+          <a class="btn btn-secondary" href="#prompts">Try the Prompt Helper</a>
+        </div>
+        <ul class="trust-row">
+          <li><span class="trust-dot" aria-hidden="true"></span>Honest free vs. paid notes</li>
+          <li><span class="trust-dot" aria-hidden="true"></span>Privacy tip on every tool</li>
+          <li><span class="trust-dot" aria-hidden="true"></span>No sponsored rankings</li>
+        </ul>
+      </div>
 
-  <section id="finder" aria-labelledby="finder-title">
+      <aside class="hero-card" aria-label="How to use this guide">
+        <h2>New to AI? Start right here.</h2>
+        <p>You do not need to learn ten apps or pay for subscriptions to get real help this week.</p>
+        <ol class="hero-checklist">
+          <li><span class="num">1</span><span><strong>Pick one real task</strong> you already do every week — like answering a Google review or drafting a flyer.</span></li>
+          <li><span class="num">2</span><span><strong>Use the free version first</strong> and follow the privacy tip so customer details stay safe.</span></li>
+          <li><span class="num">3</span><span><strong>Read every word</strong> before you post, print, or send it. You are still the owner.</span></li>
+        </ol>
+        <a class="hero-book-strip" href="#book">
+          <div>
+            <strong>Featured Book on Amazon</strong>
+            <span><em>The AI Wealth Playbook</em> by LD Ricks →</span>
+          </div>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 15-Second Guided Helper -->
+  <section id="quick-finder" aria-labelledby="quick-finder-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="finder-title">What do you need to get done today?</h2>
-        <p>Pick a category, type a word like “review” or “menu,” or show only jobs you can start for free.</p>
+        <h2 id="quick-finder-title">Find my AI tool in 15 seconds</h2>
+        <p>Not sure where to start? Tap the job closest to what is on your plate right now and get a plain-English pick plus a starter prompt.</p>
       </div>
-      <div class="panel controls">
-        <div class="search-row">
-          <div class="field">
-            <label class="lbl" for="search">Search jobs</label>
-            <input id="search" type="search" placeholder="Try reviews, translate, invoice, schedule…" autocomplete="off">
-          </div>
-          <label class="free-toggle" for="free-only">
-            <input id="free-only" type="checkbox">
-            Free-tier friendly
-          </label>
+
+      <div class="helper-box">
+        <div class="helper-step">
+          <span class="step-tag">Step 1 of 2</span>
+          <h3>What do you need help with today?</h3>
+          <div class="goal-grid" id="goal-grid" role="group" aria-label="Choose a business task"></div>
         </div>
-        <div class="pills" role="group" aria-label="Job categories">
-          <button type="button" class="pill" data-cat="all" aria-pressed="true">All Jobs</button>
+
+        <div class="budget-row">
+          <span class="step-tag" style="margin:0;">Step 2 of 2</span>
+          <strong>Budget preference:</strong>
+          <div class="seg" role="group" aria-label="Budget preference">
+            <button type="button" id="budget-free" aria-pressed="true">Free to start only</button>
+            <button type="button" id="budget-any" aria-pressed="false">Open to paid upgrades</button>
+          </div>
+        </div>
+
+        <div class="helper-result" id="helper-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All 12 Curated Jobs -->
+  <section class="alt" id="jobs" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="jobs-title">Browse all 12 everyday Main Street jobs</h2>
+        <p>Every card lists a top pick, a dependable backup, an honest note on what is free vs. paid, and a plain-English privacy rule.</p>
+      </div>
+
+      <div class="controls">
+        <div class="pills" role="group" aria-label="Filter by category">
+          <button type="button" class="pill" data-cat="all" aria-pressed="true">All 12 Jobs</button>
           <button type="button" class="pill" data-cat="customers" aria-pressed="false">Customers &amp; Email</button>
           <button type="button" class="pill" data-cat="marketing" aria-pressed="false">Marketing &amp; Social</button>
           <button type="button" class="pill" data-cat="money" aria-pressed="false">Money &amp; Admin</button>
           <button type="button" class="pill" data-cat="meetings" aria-pressed="false">Meetings &amp; Docs</button>
         </div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <label for="search" class="skip">Search jobs</label>
+            <input type="search" id="search" placeholder="Search a job (for example: reviews, flyer, lease, Spanish, receipts)..." autocomplete="off">
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="free-only">
+            <span>Free to start only</span>
+          </label>
+        </div>
       </div>
+
       <p class="count" id="count" aria-live="polite">Showing 12 jobs</p>
       <div class="cards" id="cards"></div>
       <div class="empty" id="empty" role="status">
-        <p>No jobs match that search. Try a shorter word, or choose <strong>All Jobs</strong>.</p>
+        <p>No jobs match that search. Try a shorter word like <strong>review</strong> or <strong>flyer</strong>, or choose <strong>All 12 Jobs</strong>.</p>
       </div>
     </div>
   </section>
 
+  <!-- Live Prompt Personalizer -->
   <section id="prompts" aria-labelledby="prompts-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="prompts-title">Copy-ready starter prompts</h2>
-        <p>Copy one, paste it into ChatGPT, Gemini, or Claude, and fill in the brackets. Read the answer before you send it to anyone.</p>
+        <h2 id="prompts-title">Copy-ready starter prompts (personalized for your shop)</h2>
+        <p>Type your business below — or tap one of the examples — and every prompt updates automatically. Then copy and paste it into ChatGPT, Gemini, or Claude.</p>
       </div>
+
+      <div class="how-strip" aria-label="30-second how-to">
+        <div class="how-step">
+          <strong>1. Personalize (optional)</strong>
+          <p>Enter your business type or town below so the prompts sound like your shop right away.</p>
+        </div>
+        <div class="how-step">
+          <strong>2. Click “Copy Prompt”</strong>
+          <p>Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>, or <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> and fill in any remaining brackets.</p>
+        </div>
+        <div class="how-step">
+          <strong>3. Read before you send</strong>
+          <p>Treat AI like a helpful assistant’s first draft — always check names, prices, and tone yourself.</p>
+        </div>
+      </div>
+
+      <div class="personalizer">
+        <h3>Personalize these prompts for your business</h3>
+        <p>Nothing you type here is sent anywhere or saved on a server — it only updates the text on your screen.</p>
+        <div class="pers-inputs">
+          <div class="field">
+            <label for="biz-type">What kind of business do you run?</label>
+            <input type="text" id="biz-type" placeholder="e.g., family bakery, auto repair shop, neighborhood salon" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="biz-name">Business name or town (optional)</label>
+            <input type="text" id="biz-name" placeholder="e.g., Oak Street Bakery in Austin" autocomplete="off">
+          </div>
+        </div>
+        <div class="chips" aria-label="Quick business examples">
+          <span class="chips-label">Try an example:</span>
+          <button type="button" class="chip" data-type="family bakery" data-name="Main Street Bakery">Family bakery</button>
+          <button type="button" class="chip" data-type="auto repair shop" data-name="Hometown Auto Repair">Auto repair shop</button>
+          <button type="button" class="chip" data-type="neighborhood hair salon" data-name="Cornerstone Salon">Neighborhood salon</button>
+          <button type="button" class="chip" data-type="local hardware store" data-name="Valley Hardware">Hardware store</button>
+          <button type="button" class="chip" data-type="" data-name="">Reset</button>
+        </div>
+      </div>
+
       <div class="prompts" id="prompt-list"></div>
     </div>
   </section>
 
-  <section id="privacy" aria-labelledby="privacy-title">
+  <!-- Featured Book Section -->
+  <section class="alt" id="book" aria-labelledby="book-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="privacy-title">5-minute AI privacy and safety rules</h2>
-        <p>You do not need to be a computer person to use AI carefully. These rules cover the worries most owners have first.</p>
-      </div>
-      <ol class="rules">
-        <li>
-          <h3>Treat a free AI chat like a conversation that may be saved</h3>
-          <p>Unless you have checked the tool’s settings, assume what you type could be stored or reviewed. Share only what you would be comfortable seeing again later.</p>
-        </li>
-        <li>
-          <h3>Never paste private numbers or customer lists</h3>
-          <p>Leave out Social Security numbers, credit card numbers, bank details, tax IDs, medical information, and customer phone numbers or home addresses.</p>
-        </li>
-        <li>
-          <h3>Remove names before you ask for help</h3>
-          <p>If you want help with a review, invoice, or contract, replace real names with “the customer,” “the vendor,” or “our shop.” You can put the real name back yourself afterward.</p>
-        </li>
-        <li>
-          <h3>Double-check every number, date, and price</h3>
-          <p>AI can sound sure and still be wrong. Compare totals, due dates, hours, and policy details against the original paper, email, or receipt before you rely on them.</p>
-        </li>
-        <li>
-          <h3>Call a real lawyer or CPA when money or a signature is on the line</h3>
-          <p>AI can help you spot questions to ask. It is not your lawyer, accountant, or insurance agent. For a lease, a contract you will sign, taxes, or a dispute, have a qualified person review it.</p>
-        </li>
-      </ol>
-      <div class="never">
-        <h3>Never paste these into a free AI tool</h3>
-        <ul>
-          <li>Social Security numbers</li>
-          <li>Credit card or bank account numbers</li>
-          <li>Customer phone numbers, emails, or address lists</li>
-          <li>Medical information or tax ID numbers</li>
-          <li>Passwords, door codes, or alarm codes</li>
-        </ul>
+      <div class="book-showcase">
+        <div class="book-cover-wrap">
+          <div class="book-cover-frame">
+            <img src="assets/ai-wealth-playbook-cover.jpg" alt="Book cover of The AI Wealth Playbook: A Realistic Guide to Building Income, Assets, and a Seven-Figure Net Worth with Artificial Intelligence by LD Ricks" loading="lazy">
+          </div>
+          <div class="book-formats">
+            <span>Paperback · $19.99</span>
+            <span>Kindle · $9.99</span>
+          </div>
+        </div>
+
+        <div class="book-info">
+          <p class="eyebrow">Featured Book · Available on Amazon</p>
+          <h2 id="book-title">The AI Wealth Playbook</h2>
+          <p class="book-subtitle">A Realistic Guide to Building Income, Assets, and a Seven-Figure Net Worth with Artificial Intelligence</p>
+          <p class="book-author">By LD Ricks (Lisadenise Ricks) · Published December 2026</p>
+
+          <blockquote class="book-quote">
+            “AI won’t hand you a million dollars. Used well, it shortens the road.”
+          </blockquote>
+
+          <p>Want to go beyond saving an hour a week and build lasting income and assets with AI? Written in the same clear, no-hype style as this guide, <em>The AI Wealth Playbook</em> skips the “one simple trick” promises and lays out plain math, realistic startup costs, and a step-by-step plan you can follow without knowing how to code.</p>
+
+          <ul class="book-points">
+            <li><strong>Six practical paths to income with AI</strong> — including upgrading a real-world business, selling your skills, growing an audience, and building useful digital products.</li>
+            <li><strong>Honest numbers &amp; first 90 days</strong> — realistic costs, risks, how to find paying customers, and legal/platform rules plus common scams to avoid.</li>
+            <li><strong>Turning income into lasting wealth</strong> — a 12-month action plan for turning extra cash flow into assets that compound over time.</li>
+            <li><strong>Five ready-to-use appendices</strong> — a prompt library, pricing &amp; profit worksheet, plain-English glossary, 50 AI business ideas, and practical trackers.</li>
+          </ul>
+
+          <div class="book-cta-row">
+            <a class="btn btn-amber" href="https://www.amazon.com/dp/B0HWDTQKGG" target="_blank" rel="noopener">Get Paperback on Amazon ($19.99)</a>
+            <a class="btn btn-secondary" href="https://www.amazon.com/dp/B0HV9CL8RW" target="_blank" rel="noopener">Get Kindle Edition ($9.99)</a>
+          </div>
+          <p class="book-disclaimer">Educational guide only. It is not financial, legal, or tax advice, and it makes no income promises. Prices shown are Amazon list prices at time of listing and may vary.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="updates" aria-labelledby="updates-title">
+  <!-- Privacy Rules -->
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="privacy-title">5-minute AI privacy and safety rules</h2>
+        <p>You do not need to be a computer person to use AI carefully. These five rules protect your customers, your staff, and your business.</p>
+      </div>
+
+      <div class="privacy-layout">
+        <ol class="rules">
+          <li>
+            <h3>Treat a free AI chat like a conversation that may be saved</h3>
+            <p>Unless you have checked the tool’s settings, assume what you type could be stored or reviewed. Share only what you would be comfortable seeing again later.</p>
+          </li>
+          <li>
+            <h3>Never paste private numbers or customer lists</h3>
+            <p>Leave out Social Security numbers, credit card numbers, bank details, tax IDs, medical information, and customer phone numbers or home addresses.</p>
+          </li>
+          <li>
+            <h3>Remove names before you ask for help</h3>
+            <p>If you want help with a review, invoice, or contract, replace real names with “the customer,” “the vendor,” or “our shop.” You can put the real name back yourself afterward.</p>
+          </li>
+          <li>
+            <h3>Double-check every number, date, and price</h3>
+            <p>AI can sound sure and still be wrong. Compare totals, due dates, hours, and policy details against the original paper, email, or receipt before you rely on them.</p>
+          </li>
+          <li>
+            <h3>Call a real lawyer or CPA when money or a signature is on the line</h3>
+            <p>AI can help you spot questions to ask. It is not your lawyer, accountant, or insurance agent. For a lease, a contract you will sign, taxes, or a dispute, have a qualified person review it.</p>
+          </li>
+        </ol>
+
+        <div class="never-box">
+          <h3>Never paste these into a free AI tool</h3>
+          <ul>
+            <li>Social Security numbers or tax IDs</li>
+            <li>Credit card or bank account numbers</li>
+            <li>Customer phone numbers, emails, or address lists</li>
+            <li>Medical or employee health information</li>
+            <li>Passwords, door codes, or alarm codes</li>
+          </ul>
+          <div class="print-card">
+            <strong>Keep a copy by your desk or register</strong>
+            <p>Print a clean, 1-page cheat sheet with these privacy rules and the top 6 everyday Main Street tools.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="print-privacy" style="width:100%;">Print 1-Page Cheat Sheet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates & Starter Playbook -->
+  <section class="alt" id="updates" aria-labelledby="updates-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="updates-title">Weekly “1 Tool, 1 Task” updates</h2>
-        <p>A short note, once a week, that shows one tool doing one real Main Street job. No jargon, and no pressure to buy anything.</p>
+        <p>A short note, once a week, showing one tool doing one real Main Street job. No jargon, and no pressure to buy anything.</p>
       </div>
+
       <div class="updates">
         <div class="playbook">
-          <span class="price">Coming soon · $19</span>
-          <h3 style="margin-top:0;font-family:Georgia,Palatino,serif;">Main Street AI Starter Playbook</h3>
-          <p>A plain-English booklet for owners who want the steps written down, in order, with screenshots described in everyday words.</p>
+          <span class="price-pill">Coming soon · $19</span>
+          <h3>Main Street AI Starter Playbook</h3>
+          <p>A plain-English quick-start booklet for shop owners who want the steps written down in order — a great companion to <em>The AI Wealth Playbook</em>.</p>
           <ul>
             <li>The 12 jobs on this page, with the exact first clicks</li>
             <li>Copy-ready prompts for reviews, invoices, posts, and staff notes</li>
@@ -389,11 +1033,12 @@
             <li>What to do when a free tool asks you to upgrade</li>
           </ul>
         </div>
+
         <div class="mailcard">
           <h3>Ask to be told when it is ready</h3>
-          <p>Send a short email and we will add you to the free weekly note and the playbook waitlist. There is no form to fill out on this page.</p>
-          <a class="btn" href="mailto:22v6hge2@mail.grokbot.com?subject=Main%20Street%20AI%20Guide%20Updates">Email for updates</a>
-          <p class="small">This opens your email app, addressed to 22v6hge2@mail.grokbot.com, with the subject “Main Street AI Guide Updates.”</p>
+          <p>Send a short email and we will add you to the free weekly note and the Starter Playbook waitlist. There is no form or account required on this page.</p>
+          <a class="btn" href="mailto:22v6hge2@mail.grokbot.com?subject=Main%20Street%20AI%20Guide%20Updates">Email for Updates</a>
+          <p class="small">This opens your email app, addressed to <strong>22v6hge2@mail.grokbot.com</strong>, with the subject “Main Street AI Guide Updates.”</p>
         </div>
       </div>
     </div>
@@ -402,214 +1047,400 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Main Street AI Guide</strong> is an independent educational guide. It is not legal, tax, or financial advice.</p>
-    <p>Tool names and links go to the companies’ own websites. If referral links are added later, they will be clearly labeled. We do not take payment to rank a tool.</p>
-    <p>Plans and free limits change. Check the tool’s own pricing page before you sign up or enter a card.</p>
+    <p><strong>Main Street AI Guide</strong> (AskMainStreetAI.com) is an independent educational guide by LD Ricks. It is not legal, tax, or financial advice.</p>
+    <p>Tool links go directly to the companies’ own websites. We do not take payment to rank a tool. The book link goes directly to Amazon.com for <em>The AI Wealth Playbook</em> by LD Ricks.</p>
+    <p>Plans and free limits change. Always check a tool’s own pricing page before you sign up or enter a card.</p>
   </div>
 </footer>
+
+<!-- Printable 1-Page Desk Cheat Sheet -->
+<div class="print-sheet" aria-hidden="true">
+  <h1>Main Street AI Guide — 1-Page Desk Cheat Sheet</h1>
+  <p class="print-sub">AskMainStreetAI.com · Plain-English AI Rules &amp; Top Tools for Your Shop</p>
+
+  <div class="print-grid">
+    <div class="print-box">
+      <h2>5 Privacy &amp; Safety Rules</h2>
+      <ol>
+        <li><strong>Assume free chats may be saved.</strong> Share only what you’d be fine seeing later.</li>
+        <li><strong>Never paste private numbers</strong> or customer contact lists.</li>
+        <li><strong>Remove real names first</strong> — use “the customer” or “the vendor.”</li>
+        <li><strong>Double-check every number,</strong> date, price, and policy yourself.</li>
+        <li><strong>Call a lawyer or CPA</strong> before signing a lease, contract, or tax filing.</li>
+      </ol>
+    </div>
+    <div class="print-box warn">
+      <h2>Never Paste Into a Free AI Tool</h2>
+      <ul>
+        <li>Social Security numbers or tax IDs</li>
+        <li>Credit card or bank account numbers</li>
+        <li>Customer phone numbers, emails, or addresses</li>
+        <li>Medical or employee health details</li>
+        <li>Passwords, door codes, or alarm codes</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Top 6 Everyday Main Street AI Tools (All Free to Start)</h2>
+  <table class="print-table">
+    <thead>
+      <tr><th>Job</th><th>Top Pick</th><th>Backup Pick</th><th>Website</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Customer emails &amp; Google reviews</td><td>ChatGPT</td><td>Google Gemini</td><td>chatgpt.com</td></tr>
+      <tr><td>Flyers, menus &amp; social graphics</td><td>Canva</td><td>Adobe Express</td><td>canva.com</td></tr>
+      <tr><td>Translating menus &amp; signs</td><td>Google Translate</td><td>DeepL</td><td>translate.google.com</td></tr>
+      <tr><td>Spotting contract &amp; lease red flags</td><td>Claude</td><td>ChatGPT</td><td>claude.ai</td></tr>
+      <tr><td>Studying equipment manuals &amp; SOPs</td><td>NotebookLM</td><td>Claude</td><td>notebooklm.google.com</td></tr>
+      <tr><td>Turning voice notes into to-do lists</td><td>Otter.ai</td><td>Google Docs</td><td>otter.ai</td></tr>
+    </tbody>
+  </table>
+
+  <p class="print-foot">Full interactive guide, copy-ready prompts, and <em>The AI Wealth Playbook</em> by LD Ricks: <strong>https://askmainstreetai.com/</strong> · Educational guide only; not legal, tax, or financial advice.</p>
+</div>
 
 <script>
 (function () {
   var jobs = [
+  {
+    "cat": "customers",
+    "catLabel": "Customers & Email",
+    "free": true,
+    "title": "Customer emails and Google reviews",
+    "keywords": "email reviews reply customer google rating complaint",
+    "top": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "why": "Good at turning a rough note into a calm, polite reply you can edit."
+    },
+    "backup": {
+      "name": "Google Gemini",
+      "url": "https://gemini.google.com/",
+      "why": "Handy if you already use a Google account for your business email."
+    },
+    "cost": "Both have a free version that is enough for everyday replies. Longer chats, file uploads, and the newest models can ask you to pay.",
+    "privacy": "Leave out the customer’s phone number, email, and order details. Use “the customer” instead of their name."
+  },
+  {
+    "cat": "customers",
+    "catLabel": "Customers & Email",
+    "free": true,
+    "title": "Translating menus, signs, and messages",
+    "keywords": "translate translation menu sign spanish language message",
+    "top": {
+      "name": "Google Translate",
+      "url": "https://translate.google.com/",
+      "why": "Free, simple, and easy to use on a phone at the counter."
+    },
+    "backup": {
+      "name": "DeepL Translator",
+      "url": "https://www.deepl.com/translator",
+      "why": "Often reads more naturally for longer notes, especially European languages."
+    },
+    "cost": "Google Translate is free for text, photos, and conversation. DeepL’s website translator is free for everyday use; longer documents and extra features are on paid plans.",
+    "privacy": "Do not paste a customer’s address, phone number, or payment details into a translator."
+  },
+  {
+    "cat": "customers",
+    "catLabel": "Customers & Email",
+    "free": true,
+    "title": "Website FAQs",
+    "keywords": "faq questions website hours parking returns answers",
+    "top": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "why": "Can draft a clear list of common questions and short answers from notes you provide."
+    },
+    "backup": {
+      "name": "Claude",
+      "url": "https://claude.ai/",
+      "why": "A steady backup when you want the wording a little calmer and more careful."
+    },
+    "cost": "You can draft FAQs on the free versions. Heavy daily use and some file features sit behind a paid plan.",
+    "privacy": "Give it your hours, policies, and services. Do not include staff home addresses or private phone numbers."
+  },
+  {
+    "cat": "marketing",
+    "catLabel": "Marketing & Social",
+    "free": true,
+    "title": "Flyers and social graphics",
+    "keywords": "flyer poster graphic social image design canva menu board",
+    "top": {
+      "name": "Canva",
+      "url": "https://www.canva.com/",
+      "why": "Drag-and-drop templates for flyers, menus, and social posts, with some AI help."
+    },
+    "backup": {
+      "name": "Adobe Express",
+      "url": "https://www.adobe.com/express/",
+      "why": "A straightforward backup for simple flyers and social images."
+    },
+    "cost": "Canva Free includes many templates and lets you download JPG, PNG, and PDF. Premium templates, background removal, and heavier AI use are paid. Adobe Express also has a free plan, with premium assets on a paid plan.",
+    "privacy": "Use your own photos or the tool’s stock images. Do not upload pictures of customers without their permission."
+  },
+  {
+    "cat": "marketing",
+    "catLabel": "Marketing & Social",
+    "free": true,
+    "title": "Short promo videos with captions",
+    "keywords": "video captions promo reel clip social caption",
+    "top": {
+      "name": "CapCut",
+      "url": "https://www.capcut.com/",
+      "why": "Built for short videos, and it can add captions from the spoken words."
+    },
+    "backup": {
+      "name": "Canva",
+      "url": "https://www.canva.com/",
+      "why": "Useful if you already make your flyers there and want the video to match."
+    },
+    "cost": "Both let you start for free. Some effects, stock clips, and exports may show a paid upgrade or a watermark. Check the export screen before you publish.",
+    "privacy": "Ask before filming staff or customers, and check the background for paperwork, screens, or license plates."
+  },
+  {
+    "cat": "marketing",
+    "catLabel": "Marketing & Social",
+    "free": true,
+    "title": "A simple business website",
+    "keywords": "website homepage google sites carrd online page",
+    "top": {
+      "name": "Google Sites",
+      "url": "https://workspace.google.com/products/sites/",
+      "why": "A free, plain website builder if you already have a Google account. Good for hours, services, and contact details."
+    },
+    "backup": {
+      "name": "Carrd",
+      "url": "https://carrd.co/",
+      "why": "A simple one-page site builder. The free plan is enough to try a basic page."
+    },
+    "cost": "Google Sites is free to build and publish. Carrd’s free plan covers a basic site; custom domains and extra features are paid. A custom domain name is a separate yearly cost either way.",
+    "privacy": "Publish only the phone number and address you want the public to see. Do not put staff schedules or private documents on the site."
+  },
+  {
+    "cat": "money",
+    "catLabel": "Money & Admin",
+    "free": true,
+    "title": "Spotting red flags in leases and vendor contracts",
+    "keywords": "lease contract vendor agreement red flags legal clause",
+    "top": {
+      "name": "Claude",
+      "url": "https://claude.ai/",
+      "why": "Helpful for reading a long document and listing clauses worth asking about, in plain English."
+    },
+    "backup": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "why": "A solid backup for the same “explain this paragraph” kind of question."
+    },
+    "cost": "Free accounts can review shorter documents, with daily limits. Uploading long files more often may require a paid plan.",
+    "privacy": "Remove names, addresses, account numbers, and signatures first. This is a question list, not legal advice. Have a lawyer read anything you will sign."
+  },
+  {
+    "cat": "customers",
+    "catLabel": "Customers & Email",
+    "free": true,
+    "title": "Appointment reminders and follow-ups",
+    "keywords": "appointment reminder booking calendar follow-up schedule client",
+    "top": {
+      "name": "Calendly",
+      "url": "https://calendly.com/",
+      "why": "Lets customers pick an open time, and can send a reminder so fewer appointments are missed."
+    },
+    "backup": {
+      "name": "Google Calendar",
+      "url": "https://calendar.google.com/",
+      "why": "Free if you already use Google, and fine for reminders you send yourself."
+    },
+    "cost": "Calendly has a free plan for basic booking. Text reminders, extra calendars, and team features are on paid plans. Google Calendar is free with a Google account.",
+    "privacy": "Only collect the contact details you need for the appointment, and do not paste your full client list into an AI chat."
+  },
+  {
+    "cat": "meetings",
+    "catLabel": "Meetings & Docs",
+    "free": true,
+    "title": "Turning voice notes into to-do lists",
+    "keywords": "voice notes transcript to-do list recording meeting audio",
+    "top": {
+      "name": "Otter.ai",
+      "url": "https://otter.ai/",
+      "why": "Records or uploads a voice note and turns it into text you can sort into tasks."
+    },
+    "backup": {
+      "name": "Google Docs voice typing",
+      "url": "https://docs.google.com/",
+      "why": "Free dictation in a Google Doc, if you would rather speak the list yourself."
+    },
+    "cost": "Otter has a free plan with a monthly limit on transcription minutes. More minutes and team features are paid. Google Docs voice typing is free in the Chrome browser.",
+    "privacy": "Tell people before you record them. Do not record customer payment details or private staff conversations."
+  },
+  {
+    "cat": "meetings",
+    "catLabel": "Meetings & Docs",
+    "free": true,
+    "title": "Studying equipment manuals and SOPs",
+    "keywords": "manual sop equipment instructions procedure handbook pdf",
+    "top": {
+      "name": "NotebookLM",
+      "url": "https://notebooklm.google.com/",
+      "why": "You upload your own manual or procedure, then ask questions and get answers tied to that document."
+    },
+    "backup": {
+      "name": "Claude",
+      "url": "https://claude.ai/",
+      "why": "A good backup for uploading a manual and asking it to explain a step in plain English."
+    },
+    "cost": "NotebookLM is free with a Google account for everyday use, with higher limits on paid Google AI plans. Claude’s free plan has usage limits.",
+    "privacy": "Use manuals you are allowed to share. Remove serial numbers, alarm codes, and vendor account numbers before uploading."
+  },
+  {
+    "cat": "money",
+    "catLabel": "Money & Admin",
+    "free": true,
+    "title": "Writing job posts and shift schedules",
+    "keywords": "job post hiring shift schedule staff employee hours",
+    "top": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "why": "Can draft a clear job post or a first-pass weekly schedule from the hours you type in."
+    },
+    "backup": {
+      "name": "Google Gemini",
+      "url": "https://gemini.google.com/",
+      "why": "A handy backup, especially if you keep staff notes in Google Docs."
+    },
+    "cost": "Drafting posts and schedules works on the free versions. You only need a paid plan if you hit daily limits.",
+    "privacy": "Do not include employees’ home addresses, pay rates you want kept private, or personal phone numbers."
+  },
+  {
+    "cat": "money",
+    "catLabel": "Money & Admin",
+    "free": true,
+    "title": "Summarizing receipts and spreadsheets",
+    "keywords": "receipts spreadsheet expenses totals summary bookkeeping csv",
+    "top": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "why": "Can summarize a cleaned-up list of expenses and point out totals that look unusual."
+    },
+    "backup": {
+      "name": "Google Sheets",
+      "url": "https://sheets.google.com/",
+      "why": "Free for sorting, adding, and checking the numbers yourself before you trust a summary."
+    },
+    "cost": "ChatGPT’s free plan can handle short lists and some file uploads, with limits. Google Sheets is free with a Google account.",
+    "privacy": "Remove card numbers, account numbers, and customer names from receipts before you upload them. Check every total yourself."
+  }
+];
+  var guidedGoals = [
+  {
+    "id": "reviews",
+    "title": "Customer emails & reviews",
+    "sub": "Calm replies to Google reviews or tricky emails",
+    "jobIndex": 0,
+    "paidNote": "If you answer lots of messages daily, ChatGPT Plus or Google AI Pro raises daily limits.",
+    "starterPrompt": "Write a calm, respectful reply to a customer review for my small business. Thank the customer, acknowledge their point without arguing, and offer a simple way to make it right. Keep it under 80 words and sound like a real neighbor.\n\nReview (with names removed): [paste review]\nWhat I can offer: [a phone call, replacement, or store credit]"
+  },
+  {
+    "id": "flyers",
+    "title": "Flyers, menus & social posts",
+    "sub": "Good-looking graphics without hiring a designer",
+    "jobIndex": 3,
+    "paidNote": "Canva Pro unlocks background removal, brand fonts, and one-click resizing if you make graphics every week.",
+    "starterPrompt": "Give me 3 short, friendly headline ideas and a 2-sentence description for a flyer announcing a seasonal special at my neighborhood business. Plain English, no hype, and no hashtags.\n\nBusiness type: [your shop]\nWhat we are announcing: [special, event, or new hours]\nDates: [dates]"
+  },
+  {
+    "id": "contracts",
+    "title": "Leases, contracts & manuals",
+    "sub": "Plain-English summary & questions to ask a lawyer",
+    "jobIndex": 6,
+    "paidNote": "For long 30+ page leases or PDFs, a paid Claude or ChatGPT plan handles larger uploads smoothly.",
+    "starterPrompt": "I am pasting a vendor contract with names, addresses, and account numbers removed. Explain it in plain English. Flag automatic renewals, cancellation notice periods, price increases, and late fees. End with 5 questions I should ask my lawyer before signing.\n\nContract text:\n[paste cleaned text]"
+  },
+  {
+    "id": "money",
+    "title": "Receipts, hiring & schedules",
+    "sub": "Expenses, job posts, and weekly shift plans",
+    "jobIndex": 11,
+    "paidNote": "ChatGPT’s paid tier makes uploading larger CSV spreadsheets and PDFs easier if you do this weekly.",
+    "starterPrompt": "Turn this cleaned-up list of monthly shop expenses into a clear summary grouped by category, with a total for each category. Point out any line item that looks unusually high compared to the others. I will double-check every total myself.\n\nExpenses (no card or account numbers):\n[paste list]"
+  },
+  {
+    "id": "voice",
+    "title": "Voice notes & appointments",
+    "sub": "Talk out a to-do list or cut down missed bookings",
+    "jobIndex": 8,
+    "paidNote": "Otter Pro adds more monthly transcription minutes; Calendly Standard adds automated text reminders.",
+    "starterPrompt": "Turn these rough voice-note thoughts into a clear, numbered to-do list for my shop this week. Put the 3 most urgent items at the top and keep each step under one sentence.\n\nMy notes:\n[paste rough notes]"
+  },
+  {
+    "id": "translate",
+    "title": "Translating & simple website",
+    "sub": "Spanish menus, counter signs, or a clean one-page site",
+    "jobIndex": 1,
+    "paidNote": "Google Translate and Google Sites are free; only a custom domain name (around $10–$15/year) costs extra.",
+    "starterPrompt": "Translate this short counter sign into natural, polite Spanish that sounds welcoming to local customers. Keep it brief and easy to read from a few feet away.\n\nEnglish sign text:\n[paste your sign wording]"
+  }
+];
+  var NL = String.fromCharCode(10);
+  var promptTemplates = [
     {
-      cat: "customers", catLabel: "Customers & Email", free: true,
-      title: "Customer emails and Google reviews",
-      keywords: "email reviews reply customer google rating complaint",
-      top: { name: "ChatGPT", url: "https://chatgpt.com/", why: "Good at turning a rough note into a calm, polite reply you can edit." },
-      backup: { name: "Google Gemini", url: "https://gemini.google.com/", why: "Handy if you already use a Google account for your business email." },
-      cost: "Both have a free version that is enough for everyday replies. Longer chats, file uploads, and the newest models can ask you to pay.",
-      privacy: "Leave out the customer’s phone number, email, and order details. Use “the customer” instead of their name."
+      title: 'A calm reply to a 2-star review',
+      build: function (type, name) {
+        var who = name ? name + ' (' + type + ')' : 'my ' + type;
+        return 'Write a calm, respectful reply to a 2-star review of ' + who + '. Thank the customer, acknowledge the concern without arguing, and offer a simple way to make it right. Keep it under 80 words. Do not sound defensive, and do not use hype.' + NL + NL + 'Business: ' + (name || '[your business name]') + ' (' + type + ')' + NL + 'What the review said: [paste the review, with the customer’s name removed]' + NL + 'What I can offer: [a call, a replacement, a refund policy]';
+      }
     },
     {
-      cat: "customers", catLabel: "Customers & Email", free: true,
-      title: "Translating menus, signs, and messages",
-      keywords: "translate translation menu sign spanish language message",
-      top: { name: "Google Translate", url: "https://translate.google.com/", why: "Free, simple, and easy to use on a phone at the counter." },
-      backup: { name: "DeepL Translator", url: "https://www.deepl.com/translator", why: "Often reads more naturally for longer notes, especially European languages." },
-      cost: "Google Translate is free for text, photos, and conversation. DeepL’s website translator is free for everyday use; longer documents and extra features are on paid plans.",
-      privacy: "Do not paste a customer’s address, phone number, or payment details into a translator."
+      title: 'A polite late-invoice nudge',
+      build: function (type, name) {
+        var biz = name || '[your business name]';
+        return 'Write a polite reminder that an invoice from ' + biz + ' is past due. Be warm and clear, not threatening. Include the amount and the due date only as placeholders I will fill in. Offer to resend the invoice. Keep it short enough for an email.' + NL + NL + 'My business: ' + biz + ' (' + type + ')' + NL + 'Customer: [first name or “there”]' + NL + 'Amount: [amount]' + NL + 'Original due date: [date]' + NL + 'Days late: [number]';
+      }
     },
     {
-      cat: "customers", catLabel: "Customers & Email", free: true,
-      title: "Website FAQs",
-      keywords: "faq questions website hours parking returns answers",
-      top: { name: "ChatGPT", url: "https://chatgpt.com/", why: "Can draft a clear list of common questions and short answers from notes you provide." },
-      backup: { name: "Claude", url: "https://claude.ai/", why: "A steady backup when you want the wording a little calmer and more careful." },
-      cost: "You can draft FAQs on the free versions. Heavy daily use and some file features sit behind a paid plan.",
-      privacy: "Give it your hours, policies, and services. Do not include staff home addresses or private phone numbers."
+      title: 'A plain-English vendor contract check',
+      build: function (type) {
+        return 'I will paste a vendor contract for my ' + type + ' with names, addresses, and account numbers removed. Explain it in plain English for a small business owner. List any clauses about automatic renewal, cancellation notice, price increases, late fees, and who is responsible if something goes wrong. Do not give legal advice. End with questions I should ask a lawyer before I sign.' + NL + NL + 'Contract text:' + NL + '[paste the cleaned-up contract]';
+      }
     },
     {
-      cat: "marketing", catLabel: "Marketing & Social", free: true,
-      title: "Flyers and social graphics",
-      keywords: "flyer poster graphic social image design canva menu board",
-      top: { name: "Canva", url: "https://www.canva.com/", why: "Drag-and-drop templates for flyers, menus, and social posts, with some AI help." },
-      backup: { name: "Adobe Express", url: "https://www.adobe.com/express/", why: "A straightforward backup for simple flyers and social images." },
-      cost: "Canva Free includes many templates and lets you download JPG, PNG, and PDF. Premium templates, background removal, and heavier AI use are paid. Adobe Express also has a free plan, with premium assets on a paid plan.",
-      privacy: "Use your own photos or the tool’s stock images. Do not upload pictures of customers without their permission."
+      title: 'A weekly neighborhood social post',
+      build: function (type, name) {
+        var biz = name ? name + ' (' + type + ')' : 'my ' + type;
+        return 'Write a short social post for ' + biz + '. Sound like a real person, not an advertisement. No hype, no exclamation points, and no hashtags. Mention one useful detail a neighbor would care about.' + NL + NL + 'Business: ' + (name || '[your business name]') + ' — ' + type + NL + 'This week: [a new item, seasonal hours, or a small event]' + NL + 'Town or neighborhood: [place]';
+      }
     },
     {
-      cat: "marketing", catLabel: "Marketing & Social", free: true,
-      title: "Short promo videos with captions",
-      keywords: "video captions promo reel clip social caption",
-      top: { name: "CapCut", url: "https://www.capcut.com/", why: "Built for short videos, and it can add captions from the spoken words." },
-      backup: { name: "Canva", url: "https://www.canva.com/", why: "Useful if you already make your flyers there and want the video to match." },
-      cost: "Both let you start for free. Some effects, stock clips, and exports may show a paid upgrade or a watermark. Check the export screen before you publish.",
-      privacy: "Get permission before you film customers or staff, and do not show receipts, screens, or license plates."
+      title: 'A simple employee training checklist',
+      build: function (type, name) {
+        var biz = name ? name + ' (' + type + ')' : 'my ' + type;
+        return 'Turn these notes into a simple training checklist for a new employee at ' + biz + '. Use short steps, in the order they should happen. Mark anything that involves safety, money handling, or closing the shop. Use plain English.' + NL + NL + 'Role: [cashier, server, technician, etc.]' + NL + 'My notes:' + NL + '[paste your notes]';
+      }
     },
     {
-      cat: "marketing", catLabel: "Marketing & Social", free: true,
-      title: "A simple business website",
-      keywords: "website homepage google sites carrd online page",
-      top: { name: "Google Sites", url: "https://workspace.google.com/products/sites/", why: "A free, plain website builder if you already have a Google account. Good for hours, services, and contact details." },
-      backup: { name: "Carrd", url: "https://carrd.co/", why: "A simple one-page site builder. The free plan is enough to try a basic page." },
-      cost: "Google Sites is free to build and publish. Carrd’s free plan covers a basic site; custom domains and extra features are paid. A custom domain name is a separate yearly cost either way.",
-      privacy: "Publish only the phone number and address you want the public to see. Do not put staff schedules or private documents on the site."
-    },
-    {
-      cat: "money", catLabel: "Money & Admin", free: true,
-      title: "Spotting red flags in leases and vendor contracts",
-      keywords: "lease contract vendor agreement red flags legal clause",
-      top: { name: "Claude", url: "https://claude.ai/", why: "Helpful for reading a long document and listing clauses worth asking about, in plain English." },
-      backup: { name: "ChatGPT", url: "https://chatgpt.com/", why: "A solid backup for the same “explain this paragraph” kind of question." },
-      cost: "Free accounts can review shorter documents, with daily limits. Uploading long files more often may require a paid plan.",
-      privacy: "Remove names, addresses, account numbers, and signatures first. This is a question list, not legal advice. Have a lawyer read anything you will sign."
-    },
-    {
-      cat: "customers", catLabel: "Customers & Email", free: true,
-      title: "Appointment reminders and follow-ups",
-      keywords: "appointment reminder booking calendar follow-up schedule client",
-      top: { name: "Calendly", url: "https://calendly.com/", why: "Lets customers pick an open time, and can send a reminder so fewer appointments are missed." },
-      backup: { name: "Google Calendar", url: "https://calendar.google.com/", why: "Free if you already use Google, and fine for reminders you send yourself." },
-      cost: "Calendly has a free plan for basic booking. Text reminders, extra calendars, and team features are on paid plans. Google Calendar is free with a Google account.",
-      privacy: "Only collect the contact details you need for the appointment, and do not paste your full client list into an AI chat."
-    },
-    {
-      cat: "meetings", catLabel: "Meetings & Docs", free: true,
-      title: "Turning voice notes into to-do lists",
-      keywords: "voice notes transcript to-do list recording meeting audio",
-      top: { name: "Otter.ai", url: "https://otter.ai/", why: "Records or uploads a voice note and turns it into text you can sort into tasks." },
-      backup: { name: "Google Docs voice typing", url: "https://docs.google.com/", why: "Free dictation in a Google Doc, if you would rather speak the list yourself." },
-      cost: "Otter has a free plan with a monthly limit on transcription minutes. More minutes and team features are paid. Google Docs voice typing is free in the Chrome browser.",
-      privacy: "Tell people before you record them. Do not record customer payment details or private staff conversations."
-    },
-    {
-      cat: "meetings", catLabel: "Meetings & Docs", free: true,
-      title: "Studying equipment manuals and SOPs",
-      keywords: "manual sop equipment instructions procedure handbook pdf",
-      top: { name: "NotebookLM", url: "https://notebooklm.google.com/", why: "You upload your own manual or procedure, then ask questions and get answers tied to that document." },
-      backup: { name: "Claude", url: "https://claude.ai/", why: "A good backup for uploading a manual and asking it to explain a step in plain English." },
-      cost: "NotebookLM is free with a Google account for everyday use, with higher limits on paid Google AI plans. Claude’s free plan has usage limits.",
-      privacy: "Use manuals you are allowed to share. Remove serial numbers, alarm codes, and vendor account numbers before uploading."
-    },
-    {
-      cat: "money", catLabel: "Money & Admin", free: true,
-      title: "Writing job posts and shift schedules",
-      keywords: "job post hiring shift schedule staff employee hours",
-      top: { name: "ChatGPT", url: "https://chatgpt.com/", why: "Can draft a clear job post or a first-pass weekly schedule from the hours you type in." },
-      backup: { name: "Google Gemini", url: "https://gemini.google.com/", why: "A handy backup, especially if you keep staff notes in Google Docs." },
-      cost: "Drafting posts and schedules works on the free versions. You only need a paid plan if you hit daily limits.",
-      privacy: "Do not include employees’ home addresses, pay rates you want kept private, or personal phone numbers."
-    },
-    {
-      cat: "money", catLabel: "Money & Admin", free: true,
-      title: "Summarizing receipts and spreadsheets",
-      keywords: "receipts spreadsheet expenses totals summary bookkeeping csv",
-      top: { name: "ChatGPT", url: "https://chatgpt.com/", why: "Can summarize a cleaned-up list of expenses and point out totals that look unusual." },
-      backup: { name: "Google Sheets", url: "https://sheets.google.com/", why: "Free for sorting, adding, and checking the numbers yourself before you trust a summary." },
-      cost: "ChatGPT’s free plan can handle short lists and some file uploads, with limits. Google Sheets is free with a Google account.",
-      privacy: "Remove card numbers, account numbers, and customer names from receipts before you upload them. Check every total yourself."
+      title: 'A clear holiday hours or schedule notice',
+      build: function (type, name) {
+        var biz = name || 'our ' + type;
+        return 'Write a short, friendly notice about upcoming holiday hours for ' + biz + ' that I can print for the front door and post on Google Business Profile. Keep it under 60 words, easy to skim, and warm.' + NL + NL + 'Business: ' + biz + NL + 'Dates & special hours: [list dates and open/closed times]' + NL + 'How to reach us if urgent: [phone or email, or leave blank]';
+      }
     }
   ];
-
-  var prompts = [
-    {
-      title: "A calm reply to a 2-star review",
-      text: "Write a calm, respectful reply to a 2-star review of my small business. Thank the customer, acknowledge the concern without arguing, and offer a simple way to make it right. Keep it under 80 words. Do not sound defensive, and do not use hype.\n\nBusiness type: [bakery, repair shop, salon, etc.]\nWhat the review said: [paste the review, with the customer’s name removed]\nWhat I can offer: [a call, a replacement, a refund policy]"
-    },
-    {
-      title: "A polite late-invoice nudge",
-      text: "Write a polite reminder that an invoice is past due. Be warm and clear, not threatening. Include the amount and the due date only as placeholders I will fill in. Offer to resend the invoice. Keep it short enough for an email.\n\nMy business: [name]\nCustomer: [first name or “there”]\nAmount: [amount]\nOriginal due date: [date]\nDays late: [number]"
-    },
-    {
-      title: "A plain-English vendor contract check",
-      text: "I will paste a vendor contract with names, addresses, and account numbers removed. Explain it in plain English for a small business owner. List any clauses about automatic renewal, cancellation notice, price increases, late fees, and who is responsible if something goes wrong. Do not give legal advice. End with questions I should ask a lawyer before I sign.\n\nContract text:\n[paste the cleaned-up contract]"
-    },
-    {
-      title: "A weekly neighborhood social post",
-      text: "Write a short social post for my neighborhood business. Sound like a real person, not an advertisement. No hype, no exclamation points, and no hashtags. Mention one useful detail a neighbor would care about.\n\nBusiness: [what you do]\nThis week: [a new item, seasonal hours, a small event]\nTown or neighborhood: [place]"
-    },
-    {
-      title: "A simple employee training checklist",
-      text: "Turn these notes into a simple training checklist for a new employee. Use short steps, in the order they should happen. Mark anything that involves safety, money handling, or closing the shop. Use plain English.\n\nRole: [cashier, server, technician, etc.]\nMy notes:\n[paste your notes]"
-    }
-  ];
-
-  var cards = document.getElementById("cards");
-  var count = document.getElementById("count");
-  var empty = document.getElementById("empty");
-  var search = document.getElementById("search");
-  var freeOnly = document.getElementById("free-only");
-  var activeCat = "all";
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-
-  function render() {
-    var q = search.value.trim().toLowerCase();
-    var shown = jobs.filter(function (job) {
-      var catOk = activeCat === "all" || job.cat === activeCat;
-      var freeOk = !freeOnly.checked || job.free;
-      var hay = (job.title + " " + job.keywords + " " + job.top.name + " " + job.backup.name + " " + job.catLabel).toLowerCase();
-      var qOk = !q || hay.indexOf(q) !== -1;
-      return catOk && freeOk && qOk;
-    });
-    cards.innerHTML = shown.map(function (job) {
-      return '<article class="job" data-cat="' + job.cat + '">' +
-        '<div class="badges"><span class="badge badge-cat">' + esc(job.catLabel) + '</span>' +
-        (job.free ? '<span class="badge badge-free">Free-tier friendly</span>' : '<span class="badge badge-paid">Paid plan likely</span>') +
-        '</div>' +
-        '<h3>' + esc(job.title) + '</h3>' +
-        '<div class="pick"><div class="k">Top pick</div><a href="' + job.top.url + '" target="_blank" rel="noopener">' + esc(job.top.name) + '</a><p>' + esc(job.top.why) + '</p></div>' +
-        '<div class="pick backup"><div class="k">Backup pick</div><a href="' + job.backup.url + '" target="_blank" rel="noopener">' + esc(job.backup.name) + '</a><p>' + esc(job.backup.why) + '</p></div>' +
-        '<div class="note"><strong>What’s actually free vs. paywall</strong><p>' + esc(job.cost) + '</p></div>' +
-        '<p class="privacy-tip"><strong>Privacy tip:</strong> ' + esc(job.privacy) + '</p>' +
-        '</article>';
-    }).join("");
-    count.textContent = shown.length === 1 ? "Showing 1 job" : "Showing " + shown.length + " jobs";
-    empty.classList.toggle("show", shown.length === 0);
-  }
-
-  document.querySelectorAll(".pill").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeCat = btn.getAttribute("data-cat");
-      document.querySelectorAll(".pill").forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      render();
-    });
-  });
-  search.addEventListener("input", render);
-  freeOnly.addEventListener("change", render);
-
-  var promptList = document.getElementById("prompt-list");
-  promptList.innerHTML = prompts.map(function (p, i) {
-    var text = p.text.replace(/\\n/g, "\n");
-    return '<article class="prompt">' +
-      '<div class="prompt-top"><h3>' + esc(p.title) + '</h3>' +
-      '<button type="button" class="btn btn-secondary copy-btn" data-i="' + i + '">Copy Prompt</button></div>' +
-      '<pre id="prompt-' + i + '">' + esc(text) + '</pre></article>';
-  }).join("");
 
   function copyText(text, btn) {
     function done() {
-      btn.textContent = "Copied!";
-      btn.classList.add("done");
+      var orig = btn.getAttribute('data-orig') || 'Copy Prompt';
+      btn.setAttribute('data-orig', orig);
+      btn.textContent = 'Copied!';
+      btn.classList.add('done');
       setTimeout(function () {
-        btn.textContent = "Copy Prompt";
-        btn.classList.remove("done");
+        btn.textContent = orig;
+        btn.classList.remove('done');
       }, 1800);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -619,38 +1450,195 @@
     }
   }
   function fallback(text, done) {
-    var ta = document.createElement("textarea");
+    var ta = document.createElement('textarea');
     ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
     done();
   }
-  promptList.addEventListener("click", function (e) {
-    var btn = e.target.closest(".copy-btn");
+
+  var goalGrid = document.getElementById('goal-grid');
+  var helperResult = document.getElementById('helper-result');
+  var budgetFreeBtn = document.getElementById('budget-free');
+  var budgetAnyBtn = document.getElementById('budget-any');
+  var activeGoalId = guidedGoals[0].id;
+  var freeBudgetOnly = true;
+
+  goalGrid.innerHTML = guidedGoals.map(function (g) {
+    return '<button type="button" class="goal-btn" data-goal="' + g.id + '" aria-pressed="' + (g.id === activeGoalId ? 'true' : 'false') + '">' +
+      '<strong>' + esc(g.title) + '</strong>' +
+      '<span>' + esc(g.sub) + '</span>' +
+      '</button>';
+  }).join('');
+
+  function renderHelper() {
+    var g = guidedGoals.filter(function (x) { return x.id === activeGoalId; })[0] || guidedGoals[0];
+    var job = jobs[g.jobIndex];
+    var costText = freeBudgetOnly ? job.cost : (job.cost + ' ' + g.paidNote);
+    helperResult.innerHTML =
+      '<div class="helper-result-head">' +
+        '<h4>Recommended for: ' + esc(job.title) + '</h4>' +
+        '<span class="badge badge-free">' + (freeBudgetOnly ? 'Free to start' : 'Free + optional upgrade') + '</span>' +
+      '</div>' +
+      '<div class="rec-tools">' +
+        '<div class="rec-tool primary">' +
+          '<div class="rec-k">Best first pick</div>' +
+          '<a href="' + job.top.url + '" target="_blank" rel="noopener">' + esc(job.top.name) + ' ↗</a>' +
+          '<p>' + esc(job.top.why) + '</p>' +
+        '</div>' +
+        '<div class="rec-tool backup">' +
+          '<div class="rec-k">Solid backup</div>' +
+          '<a href="' + job.backup.url + '" target="_blank" rel="noopener">' + esc(job.backup.name) + ' ↗</a>' +
+          '<p>' + esc(job.backup.why) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rec-meta">' +
+        '<div class="rec-cost"><strong>Free vs. paid:</strong> ' + esc(costText) + '</div>' +
+        '<div class="rec-privacy"><strong>Privacy tip:</strong> ' + esc(job.privacy) + '</div>' +
+      '</div>' +
+      '<div class="rec-prompt-box">' +
+        '<div class="rec-prompt-top">' +
+          '<strong>Ready-to-paste first prompt</strong>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="copy-helper-prompt">Copy Prompt</button>' +
+        '</div>' +
+        '<pre id="helper-prompt-text">' + esc(g.starterPrompt) + '</pre>' +
+      '</div>';
+    var copyHelperBtn = document.getElementById('copy-helper-prompt');
+    copyHelperBtn.addEventListener('click', function () {
+      copyText(document.getElementById('helper-prompt-text').textContent, copyHelperBtn);
+    });
+  }
+
+  goalGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.goal-btn');
     if (!btn) return;
-    var i = Number(btn.getAttribute("data-i"));
-    var text = document.getElementById("prompt-" + i).textContent;
+    activeGoalId = btn.getAttribute('data-goal');
+    goalGrid.querySelectorAll('.goal-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    renderHelper();
+  });
+  budgetFreeBtn.addEventListener('click', function () {
+    freeBudgetOnly = true;
+    budgetFreeBtn.setAttribute('aria-pressed', 'true');
+    budgetAnyBtn.setAttribute('aria-pressed', 'false');
+    renderHelper();
+  });
+  budgetAnyBtn.addEventListener('click', function () {
+    freeBudgetOnly = false;
+    budgetFreeBtn.setAttribute('aria-pressed', 'false');
+    budgetAnyBtn.setAttribute('aria-pressed', 'true');
+    renderHelper();
+  });
+
+  var cards = document.getElementById('cards');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var search = document.getElementById('search');
+  var freeOnly = document.getElementById('free-only');
+  var activeCat = 'all';
+
+  function renderJobs() {
+    var q = search.value.trim().toLowerCase();
+    var onlyFree = freeOnly.checked;
+    var shown = jobs.filter(function (job) {
+      if (activeCat !== 'all' && job.cat !== activeCat) return false;
+      if (onlyFree && !job.free) return false;
+      if (q) {
+        var hay = (job.title + ' ' + job.catLabel + ' ' + job.keywords + ' ' + job.top.name + ' ' + job.backup.name + ' ' + job.top.why).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    cards.innerHTML = shown.map(function (job) {
+      return '<article class="card">' +
+        '<div class="card-top">' +
+          '<span class="badge">' + esc(job.catLabel) + '</span>' +
+          (job.free ? '<span class="badge badge-free">Free to start</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(job.title) + '</h3>' +
+        '<div class="pick"><div class="k">Top pick</div><a href="' + job.top.url + '" target="_blank" rel="noopener">' + esc(job.top.name) + ' ↗</a><p>' + esc(job.top.why) + '</p></div>' +
+        '<div class="pick backup"><div class="k">Backup pick</div><a href="' + job.backup.url + '" target="_blank" rel="noopener">' + esc(job.backup.name) + ' ↗</a><p>' + esc(job.backup.why) + '</p></div>' +
+        '<div class="note"><strong>What’s actually free vs. paywall</strong><p>' + esc(job.cost) + '</p></div>' +
+        '<p class="privacy-tip"><strong>Privacy tip:</strong> ' + esc(job.privacy) + '</p>' +
+        '</article>';
+    }).join('');
+    count.textContent = shown.length === 1 ? 'Showing 1 job' : 'Showing ' + shown.length + ' jobs';
+    empty.classList.toggle('show', shown.length === 0);
+  }
+
+  document.querySelectorAll('.pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-cat');
+      document.querySelectorAll('.pill').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      renderJobs();
+    });
+  });
+  search.addEventListener('input', renderJobs);
+  freeOnly.addEventListener('change', renderJobs);
+
+  var promptList = document.getElementById('prompt-list');
+  var bizTypeInput = document.getElementById('biz-type');
+  var bizNameInput = document.getElementById('biz-name');
+
+  function renderPrompts() {
+    var type = bizTypeInput.value.trim() || 'small business';
+    var name = bizNameInput.value.trim();
+    promptList.innerHTML = promptTemplates.map(function (p, i) {
+      var text = p.build(type, name);
+      return '<article class="prompt">' +
+        '<div class="prompt-top">' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<button type="button" class="btn btn-secondary btn-sm copy-btn" data-i="' + i + '">Copy Prompt</button>' +
+        '</div>' +
+        '<pre id="prompt-' + i + '">' + esc(text) + '</pre>' +
+        '</article>';
+    }).join('');
+  }
+
+  bizTypeInput.addEventListener('input', renderPrompts);
+  bizNameInput.addEventListener('input', renderPrompts);
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      bizTypeInput.value = chip.getAttribute('data-type') || '';
+      bizNameInput.value = chip.getAttribute('data-name') || '';
+      renderPrompts();
+    });
+  });
+  promptList.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy-btn');
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-i'));
+    var text = document.getElementById('prompt-' + i).textContent;
     copyText(text, btn);
   });
 
-  var normalBtn = document.getElementById("text-normal");
-  var largeBtn = document.getElementById("text-large");
+  var normalBtn = document.getElementById('text-normal');
+  var largeBtn = document.getElementById('text-large');
   function setLarge(on) {
-    document.documentElement.classList.toggle("large", on);
-    normalBtn.setAttribute("aria-pressed", on ? "false" : "true");
-    largeBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    try { localStorage.setItem("msag-large", on ? "1" : "0"); } catch (e) {}
+    document.documentElement.classList.toggle('large', on);
+    normalBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    largeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('msag-large', on ? '1' : '0'); } catch (e) {}
   }
-  normalBtn.addEventListener("click", function () { setLarge(false); });
-  largeBtn.addEventListener("click", function () { setLarge(true); });
-  try { if (localStorage.getItem("msag-large") === "1") setLarge(true); } catch (e) {}
+  normalBtn.addEventListener('click', function () { setLarge(false); });
+  largeBtn.addEventListener('click', function () { setLarge(true); });
+  try { if (localStorage.getItem('msag-large') === '1') setLarge(true); } catch (e) {}
 
-  render();
+  function doPrint() { window.print(); }
+  document.getElementById('print-top').addEventListener('click', doPrint);
+  document.getElementById('print-privacy').addEventListener('click', doPrint);
+
+  renderHelper();
+  renderJobs();
+  renderPrompts();
 })();
 </script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ff4d625a9e984de481bdc4d0c148b404"}'></script><!-- End Cloudflare Web Analytics -->
